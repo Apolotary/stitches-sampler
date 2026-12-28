@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#121313">
+<title>Stitches Atlas — Experimental instruments</title>
+<meta name="description" content="Explore sixteen public Stitches artifacts. Follow the connections between their images and sounds, then play a loop on the Sampler.">
+<meta property="og:title" content="Stitches Atlas">
+<meta property="og:description" content="Follow the cables between sixteen public Stitches artifacts, from the first sampler to Remote Viewing.">
+<meta property="og:image" content="https://stitches-atlas.bektour.chatgpt.site/share.jpg">
+<meta property="og:image:alt" content="The Stitches patch map with sixteen illustrated nodes and the original sampler selected.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://stitches-atlas.bektour.chatgpt.site/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/archivo-black.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="graph.css">
+<link rel="stylesheet" href="trails.css">
+<script type="module" src="atlas.js"></script>
+<script defer src="scope.js"></script>
+</head>
+<body>
+<a class="skip" href="#patch-map">Skip to the patch map</a>
+<header class="mast"><div class="mast-inner">
+<a class="brand" href="#top" aria-label="Stitches Atlas home"><img src="favicon.svg" alt="" width="38" height="38"><span>Stitches</span></a>
+<nav aria-label="Main navigation">
+  <a href="#patch-map" aria-current="location">Patch map</a>
+  <a href="#instruments">Index</a>
+  <a href="#media">Media</a>
+  <a class="play-sampler" href="sampler/"><span class="patch-mark" aria-hidden="true"></span>Play Sampler</a>
+</nav>
+</div></header>
+<main class="shell" id="top">
+<section class="hero" aria-labelledby="hero-title">
+<div class="hero-copy">
+<h1 id="hero-title">Stitches Atlas<span>.</span></h1>
+<p class="intro">Explore sixteen Stitches projects. Follow a cable or build a loop in the <a href="sampler/">Sampler</a>.</p>
+</div>
+<figure class="scope-panel"><div class="scope-grid"></div><canvas id="scope" aria-label="An animated study of a folded waveform in copper lines"></canvas><i class="corner tl" aria-hidden="true"></i><i class="corner tr" aria-hidden="true"></i><i class="corner bl" aria-hidden="true"></i><i class="corner br" aria-hidden="true"></i><figcaption>Oscilloscope study</figcaption>
+<button type="button" id="scope-motion" class="motion" aria-label="Pause animation" title="Pause or play animation"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="pause-bars" d="M7 5v10M13 5v10"/><path class="play-tri" d="m7 4 9 6-9 6z"/></svg></button></figure>
+</section>
+<section class="map-section" id="patch-map" aria-labelledby="map-title">
+<h2 class="sr" id="map-title">Patch map</h2>
+<div id="trails"></div>
+<div class="map-layout">
+<div class="map-panel">
+<div class="map-toolbar"><div class="map-count"><span class="board-label">Patch map</span><span class="board-meta">16 patches</span></div><label class="filter-select"><span class="sr">Connection type</span><select id="edge-filter"><option value="all">All connections</option><option value="lineage">Project lineage</option><option value="technique">Shared techniques</option></select></label></div>
+<div class="map-viewport" id="map-viewport"><svg id="graph" viewBox="0 0 900 410" role="group" aria-label="Draggable map of sixteen public Stitches projects. Select a patch to explore it."></svg></div>
+<div class="map-bottom"><div class="line-legend"><span><i></i>Lineage</span><span><i></i>Shared technique</span></div><div class="zoom-tools" aria-label="Map zoom controls"><button id="zoom-out" type="button" aria-label="Zoom out">−</button><button id="zoom-in" type="button" aria-label="Zoom in">+</button><button id="zoom-fit" type="button" aria-label="Reset layout and zoom" title="Reset layout and zoom"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5"/></svg></button></div></div>
+</div>
+<aside class="inspector" id="inspector" aria-label="Selected project"></aside></div>
+<div class="map-foot">
+  <div class="map-key" id="map-key" aria-label="Project families"></div>
+  <div class="sampler-links"><a href="sampler/#manual">Sampler guide</a><a href="sampler/#trailer">Watch trailer</a></div>
+</div>
+</section>
+<section class="index-section" id="instruments" aria-labelledby="index-title">
+<div class="section-heading"><div><h2 id="index-title">Project index</h2></div><label class="filter-select"><span class="sr">Filter projects by family</span><select id="family-filter"><option value="all">All families</option></select></label></div>
+<div class="index-grid" id="index-grid"></div></section>
+<section class="gallery-section" id="media" aria-labelledby="gallery-title"><div class="section-heading"><div><h2 id="gallery-title">Media library</h2></div><label class="filter-select"><span class="sr">Filter media by type</span><select id="media-filter"><option value="all">All media</option><option>Poster</option><option>Screenshot</option><option>Drawing</option><option>Artwork</option><option>Animation</option></select></label></div>
+<div id="gallery" class="gallery"></div><button class="load-more" id="load-more" type="button"></button>
+</section>
+<footer><a class="brand" href="#top"><img src="favicon.svg" alt="" width="32" height="32"><span>Stitches Atlas</span></a><a href="#top">Back to top</a></footer>
+</main>
+<dialog id="file-dialog" aria-labelledby="file-title"><div class="dialog-toolbar"><span class="kicker">Project file</span><button class="close" aria-label="Close project file" data-close>×</button></div><div id="file-content"></div></dialog>
+<dialog id="media-dialog" aria-label="Media viewer"><div class="dialog-toolbar"><span id="viewer-label" class="kicker"></span><button class="close" aria-label="Close media viewer" data-close>×</button></div><figure id="viewer-art"></figure><div class="viewer-foot"><button type="button" id="viewer-prev">Previous</button><span id="viewer-counter"></span><button type="button" id="viewer-next">Next</button></div></dialog>
+<div id="announce" class="sr" role="status" aria-live="polite"></div>
+<noscript>Enable JavaScript to explore the interactive map. <a href="artifacts.html">Browse all public Claude artifacts.</a></noscript>
+</body>
+</html>

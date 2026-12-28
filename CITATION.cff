@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Please cite the Stitches Sampler collection using this record."
+title: "Stitches Sampler"
+abstract: "A patch map and playable cloth for sixteen public audiovisual artifacts by Bektur."
+type: software
+authors:
+  - name: "Bektur"
+repository-code: "https://github.com/Apolotary/stitches-sampler"
+url: "https://stitches-atlas.bektour.chatgpt.site/sampler/"

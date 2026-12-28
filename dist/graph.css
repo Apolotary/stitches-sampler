@@ -1,0 +1,108 @@
+#map-viewport {
+  position:relative;
+  overflow:hidden;
+  isolation:isolate;
+  background-color:#161a19;
+  background-image:radial-gradient(circle at 43% 46%,#35403a44,transparent 67%),
+    radial-gradient(circle,#a6b1a736 .72px,transparent .85px);
+  background-size:auto,16px 16px;
+  background-position:center;
+}
+#graph {
+  display:block;
+  width:100%;
+  height:100%;
+  min-height:0;
+  touch-action:pan-y pinch-zoom;
+  -webkit-user-select:none;
+  user-select:none;
+  -webkit-tap-highlight-color:transparent;
+}
+#map-viewport.patch-portrait {
+  aspect-ratio:344 / 494;
+  height:auto;
+  min-height:clamp(405px,135vw,565px);
+  max-height:630px;
+}
+.patch-enlarged #graph {cursor:grab}
+#map-viewport.patch-dragging #graph, #map-viewport.patch-dragging #graph * {cursor:grabbing}
+.patch-link {--wire-ink:#9ca899;cursor:pointer}
+.patch-wire, .patch-wire-hit, .patch-signal {
+  fill:none;
+  stroke-linecap:round;
+  vector-effect:non-scaling-stroke;
+}
+.patch-wire-hit {stroke:transparent;stroke-width:14px;pointer-events:stroke}
+.patch-wire {stroke:#809183;stroke-width:1.25;stroke-opacity:.57;pointer-events:stroke}
+.patch-wire.technique {stroke-dasharray:3 4.5;stroke-opacity:.52}
+.patch-wire.direct {stroke:var(--wire-ink);stroke-opacity:.92;stroke-width:1.65}
+.patch-wire.spotlight {stroke:#f3b596;stroke-opacity:1;stroke-width:2.35}
+.patch-link:hover .patch-wire {stroke:#fff0d5;stroke-opacity:1;stroke-width:2.6}
+.patch-signal {display:none;stroke:#fff3cc;pointer-events:none;stroke-width:2.3;stroke-dasharray:3.2 100}
+.patch-link.lineage.direct .patch-signal {display:block;animation:patch-flow 4.9s linear infinite}
+.patch-link:nth-child(3n) .patch-signal {animation-delay:-1.2s}
+.patch-link:nth-child(3n + 1) .patch-signal {animation-delay:-3s}
+@keyframes patch-flow {
+  0% {stroke-dashoffset:3.2;opacity:0}
+  9% {opacity:.8}
+  85% {opacity:.8}
+  96%,100% {stroke-dashoffset:-100;opacity:0}
+}
+.patch-node {color:var(--socket-ink,#b9c5ad);cursor:grab;outline:none!important}
+.patch-shell {
+  fill:#252b29;
+  stroke:currentColor;
+  stroke-width:1;
+  stroke-opacity:.63;
+  filter:drop-shadow(0 2px .5px #080b09a8);
+}
+.patch-screen-rim {fill:#111512;stroke:#9ca397;stroke-width:.85;stroke-opacity:.47}
+.patch-screen {pointer-events:none}
+.patch-seam {fill:none;stroke:#151a17;stroke-width:.8}
+.patch-glyph {
+  color:inherit;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.85;
+  stroke-linejoin:round;
+  stroke-linecap:round;
+}
+.patch-picture-mark {fill:#191d19;stroke:currentColor;stroke-width:1.25}
+.patch-node[data-project="remote-viewing"] .patch-glyph {color:#f1ead1}
+.patch-node[data-project="remote-viewing"] .patch-label {font-size:14.7px;letter-spacing:-.6px}
+.patch-label {
+  fill:#ebece2;
+  font-family:var(--mono,ui-monospace,Menlo,monospace);
+  font-size:15.3px;
+  font-weight:650;
+  letter-spacing:-.55px;
+}
+.patch-jacks {fill:#131714;stroke:currentColor;stroke-width:.8;stroke-opacity:.79}
+.patch-focus-ring {fill:none;stroke:#fbefd7;stroke-width:1.5;stroke-dasharray:3 3;opacity:0;pointer-events:none}
+.patch-node:focus-visible .patch-focus-ring {opacity:1}
+.patch-node.neighbor .patch-shell {stroke-opacity:.95}
+.patch-node.selected .patch-shell {
+  fill:#eb9b7d;
+  stroke:#ffc3a6;
+  stroke-width:1.65;
+  stroke-opacity:1;
+}
+.patch-node.selected .patch-glyph, .patch-node.selected .patch-label {color:#301d16;fill:#301d16}
+.patch-node.selected .patch-glyph {fill:none}
+.patch-node.selected .patch-screen-rim {stroke:#ffe0c8;stroke-opacity:1}
+.patch-node.selected .patch-seam {stroke:#d58a70}
+.patch-node.selected .patch-jacks {fill:#29201a;stroke:#ffe1c7;stroke-opacity:1}
+.patch-node.previewed .patch-shell, .patch-node.moving .patch-shell {
+  stroke:#fff2d6;
+  stroke-width:2;
+  stroke-opacity:1;
+}
+.patch-node.previewed .patch-label {fill:#fff8eb}
+.patch-portrait .patch-label {font-size:16.4px}
+.patch-portrait .patch-wire-hit {stroke-width:18px}
+#graph.trail-active .patch-node:not(.on-trail):not(.selected):not(.previewed) .patch-module {opacity:.7}
+#graph.trail-active .patch-node.on-trail .patch-shell {stroke:#eecf9e;stroke-opacity:1;stroke-width:1.9}
+#graph.trail-active .patch-wire.on-trail {stroke:#f2bd90;stroke-width:2.3;stroke-opacity:1}
+@media (prefers-reduced-motion:reduce) {
+  .patch-link.lineage.direct .patch-signal {display:none;animation:none}
+}

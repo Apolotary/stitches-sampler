@@ -1,0 +1,9 @@
+{
+  "name": "stitches-sampler",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check:all": "node scripts/check-public.mjs",
+    "build:trailer": "python3 scripts/render-trailer.py --dist dist --out dist/sampler/media"
+  }
+}

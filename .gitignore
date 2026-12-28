@@ -1,0 +1,15 @@
+# Stage only reviewed release files. Tracked files remain editable.
+*
+!/.gitignore
+!/CITATION.cff
+!/LICENSE
+!/README.md
+!/package.json
+!/scripts/
+!/scripts/check-public.mjs
+!/scripts/render-trailer.py
+!/catalogue/
+!/catalogue/index.json
+!/dist/
+!/dist/**
+.DS_Store

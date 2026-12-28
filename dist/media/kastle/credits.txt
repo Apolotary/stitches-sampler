@@ -1,0 +1,8 @@
+Stitches Kastle — image credits
+
+Stitches Kastle is an unofficial browser interpretation of Bastl Instruments hardware. The original panels are redrawn, and the audio code is adapted to the browser. The atlas images reproduce interface screens and drawing outputs, resized and converted to WebP. They retain the project’s CC BY-SA 4.0 license.
+
+Instrument: https://claude.ai/artifact/8yKUbL5KQgvfqcWH6UgZrq
+Classic firmware and schematics: Václav Peloušek / Bastl Instruments, https://github.com/bastl-instruments/kastle
+Kastle 2 firmware: © 2023–2025 Bastl Instruments, https://github.com/bastl-instruments/kastle2 (MIT)
+CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/

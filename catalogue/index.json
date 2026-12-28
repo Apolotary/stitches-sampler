@@ -1,0 +1,84 @@
+{
+  "projects": [
+    {
+      "id": "remote-viewing",
+      "name": "Stitches - Remote Viewing",
+      "artifact": "https://claude.ai/artifact/G6Ex9wuPmPTUDF4cXUiZ8m"
+    },
+    {
+      "id": "sampler",
+      "name": "Stitches Sampler",
+      "artifact": "https://claude.ai/artifact/9gWw2Q7C6gP3hTmYoSYrLn"
+    },
+    {
+      "id": "signal",
+      "name": "Stitches Signal",
+      "artifact": "https://claude.ai/artifact/RPctpqzyf8tT6a4JanHYXE"
+    },
+    {
+      "id": "deluxe",
+      "name": "Stitches Deluxe",
+      "artifact": "https://claude.ai/artifact/72tqo4FmFx7iSwwHXGe9Bp"
+    },
+    {
+      "id": "noise",
+      "name": "Stitches Noise",
+      "artifact": "https://claude.ai/artifact/21kNbBUfWZ1pmQGQuYYNQW"
+    },
+    {
+      "id": "omen",
+      "name": "Stitches Omen",
+      "artifact": "https://claude.ai/artifact/3A1PDfQGyXuXwMG7etkXt8"
+    },
+    {
+      "id": "dots",
+      "name": "Stitches Dots",
+      "artifact": "https://claude.ai/artifact/NVWaNUrJK5woiKXQsAQaPG"
+    },
+    {
+      "id": "kastle",
+      "name": "Stitches Kastle",
+      "artifact": "https://claude.ai/artifact/8yKUbL5KQgvfqcWH6UgZrq"
+    },
+    {
+      "id": "break",
+      "name": "Stitches Break",
+      "artifact": "https://claude.ai/artifact/4P1urBdptp6gWiJo3R6Vpv"
+    },
+    {
+      "id": "gaze",
+      "name": "Stitches Gaze",
+      "artifact": "https://claude.ai/artifact/2DiewwEkRkgyysXegGfqpT"
+    },
+    {
+      "id": "orbit",
+      "name": "Stitches Orbit",
+      "artifact": "https://claude.ai/artifact/DjNqnVmNaZ3QzoTW99xHMS"
+    },
+    {
+      "id": "desk",
+      "name": "Stitches Desk",
+      "artifact": "https://claude.ai/artifact/T2KcQw4DRRWF6yMUeW8tu7"
+    },
+    {
+      "id": "tv",
+      "name": "Stitches TV",
+      "artifact": "https://claude.ai/artifact/7Ki5TUuETvYTWvFksvXUXJ"
+    },
+    {
+      "id": "rig",
+      "name": "Stitches Rig",
+      "artifact": "https://claude.ai/artifact/RZGdriwvKEjkMM6U9Fi49Q"
+    },
+    {
+      "id": "stitches",
+      "name": "Stitches",
+      "artifact": "https://claude.ai/artifact/Sb4QV3RFAQ2hLUhED3bS74"
+    },
+    {
+      "id": "av",
+      "name": "Stitches A\\V",
+      "artifact": "https://claude.ai/artifact/PyAy8ErewmkB3VAysnFBLD"
+    }
+  ]
+}

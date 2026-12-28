@@ -1,0 +1,65 @@
+#trails { color: var(--ink); min-width: 0; }
+#trails .trail-top,
+#trails .trail-choices,
+#trails .trail-controls,
+#trails .trail-itinerary,
+#trails .trail-stops,
+#trails .trail-stops li { display: flex; align-items: center; }
+#trails .trail-top { flex-wrap: wrap; gap: 3px 17px; padding: 5px 15px; border-bottom: 1px solid var(--line); background: #191b1b; }
+#trails .trail-title { font: 600 .91rem/1.25 Arial, sans-serif; }
+#trails .trail-choices { flex-wrap: wrap; gap: 2px 9px; }
+#trails button { font-family: var(--mono); border-radius: 4px; touch-action: manipulation; }
+#trails .trail-choice { display: inline-flex; align-items: center; gap: 7px; min-height: 32px; padding: 3px 7px; background: transparent; border: 1px solid transparent; color: var(--muted); font-size: .81rem; white-space: nowrap; }
+#trails .trail-choice svg { flex: none; width: 23px; stroke: var(--thread-color); stroke-width: 1.4; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+#trails .trail-choice:hover, #trails .trail-choice[aria-pressed="true"] { color: var(--ink); background: #252726; border-color: #4b504a; }
+#trails .trail-choice[aria-pressed="true"] { color: var(--thread-color); }
+#trails .trail-player[hidden] { display: none; }
+#trails .trail-player { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 20px; row-gap: 3px; align-items: center; padding: 8px 15px 10px; background: #1e201f; border-bottom: 1px solid var(--line); }
+#trails .trail-itinerary { grid-column: 1; flex-wrap: wrap; gap: 8px; min-width: 0; }
+#trails .trail-progress { font: .76rem/1 var(--mono); color: var(--thread-color); white-space: nowrap; font-variant-numeric: tabular-nums; }
+#trails .trail-stops { list-style: none; margin: 0; padding: 0; flex-wrap: wrap; row-gap: 0; }
+#trails .trail-stops li + li::before { content: ''; width: 10px; border-top: 1px solid #71756a; margin: 0 2px; }
+#trails .trail-stop { color: var(--muted); padding: 4px 3px; min-height: 27px; border: 0; background: none; font-size: .81rem; line-height: 1.3; }
+#trails .trail-stop:hover { color: var(--ink); }
+#trails .trail-stop[aria-current="step"] { color: var(--thread-color); text-decoration: underline; text-underline-offset: 3px; }
+#trails .trail-prompt { grid-column: 1; margin: 0; max-width: 75ch; color: #e2e2d9; font: .98rem/1.42 Arial, sans-serif; }
+#trails .trail-controls { grid-column: 2; grid-row: 1 / 3; gap: 5px; }
+#trails .trail-action, #trails .trail-exit { font-size: .79rem; line-height: 1.25; min-height: 33px; }
+#trails .trail-action { background: #282b28; border: 1px solid #51554d; color: var(--ink); padding: 4px 9px; }
+#trails .trail-exit { background: transparent; border: 1px solid transparent; padding: 4px 5px; color: var(--muted); }
+#trails .trail-action:hover:enabled, #trails .trail-exit:hover { color: var(--thread-color); border-color: #74796e; }
+#trails .trail-action:disabled { opacity: .42; }
+#trails .trail-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 760px) {
+  #trails .trail-player { column-gap: 8px; }
+  #trails .trail-top { gap: 1px 8px; }
+  #trails .trail-choices { gap: 0 3px; }
+  #trails .trail-choice { padding-inline: 5px; }
+}
+@media (max-width: 620px) {
+  #trails .trail-top { padding: 6px 10px; gap: 1px 5px; }
+  #trails .trail-title { width: 100%; }
+  #trails .trail-choices { width: 100%; justify-content: flex-start; column-gap: 6px; }
+  #trails .trail-choice { gap: 4px; min-height: 34px; padding-inline: 2px; font-size: .78rem; }
+  #trails .trail-choice svg { width: 15px; }
+  #trails .trail-player { grid-template-columns: 1fr; padding: 6px 10px 8px; gap: 2px; }
+  #trails .trail-controls { grid-column: 1; grid-row: auto; margin-top: 5px; }
+  #trails .trail-prompt { font-size: .94rem; }
+}
+@media (min-width: 621px) and (max-width: 930px) {
+  #trails .trail-choices { gap: 3px; }
+  #trails .trail-choice { font-size: .75rem; gap: 5px; padding-inline: 4px; }
+  #trails .trail-choice svg { width: 17px; }
+}
+@media (max-width: 620px) {
+  #trails .trail-choices { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 3px; }
+  #trails .trail-choice { justify-content: flex-start; font: 600 .81rem/1.15 Arial, sans-serif; white-space: normal; text-align: left; }
+  #trails .trail-choice svg { width: 13px; }
+}
+@media (max-width: 365px) {
+  #trails .trail-choice svg { display: none; }
+}
+@media (pointer: coarse) {
+  #trails .trail-stop { min-height: 34px; }
+  #trails .trail-choice, #trails .trail-action, #trails .trail-exit { min-height: 40px; }
+}
