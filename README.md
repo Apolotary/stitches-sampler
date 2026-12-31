@@ -2,7 +2,7 @@
 
 A collection of sixteen public Claude artifacts by Bektur. Choose a square on the cloth to hear its voice, then open another to build a loop. Turn the cloth over to hear the order reverse.
 
-[Play the Sampler](https://stitches-atlas.bektour.chatgpt.site/sampler/) · [Explore the patch map](https://stitches-atlas.bektour.chatgpt.site/) · [Watch the trailer](https://stitches-atlas.bektour.chatgpt.site/sampler/#trailer)
+[Play the Sampler](https://stitches-atlas.bektour.chatgpt.site/sampler/) · [Explore the patch map](https://stitches-atlas.bektour.chatgpt.site/) · [Watch the trailer](https://stitches-atlas.bektour.chatgpt.site/sampler/#trailer) · [Trailer MP4](dist/sampler/media/trailer.mp4)
 
 [![Stitches Atlas trailer](dist/sampler/media/trailer-poster.jpg)](https://stitches-atlas.bektour.chatgpt.site/sampler/#trailer)
 
@@ -32,18 +32,6 @@ The first column opens the original Claude artifact. The Atlas edition of the cl
 ## Run locally
 
 Serve the [site files](dist/) from the repository root with `python3 -m http.server 8000 --bind 127.0.0.1 --directory dist`. Open [the Atlas](http://127.0.0.1:8000/) or [the cloth](http://127.0.0.1:8000/sampler/) in a browser. Press Sound to enable audio.
-
-## Check the collection
-
-[The catalogue](catalogue/index.json) lists the approved titles and public links. Run `npm run check:all` with Node 22 or newer to check the map, cloth, project media and trailer against the catalogue. The full instruments open on Claude. This repository contains the Atlas, the playable miniatures and the media used in this edition.
-
-## Trailer
-
-The [40-second film](dist/sampler/media/trailer.mp4) features each project once. The lower edge names the instrument you hear. To render it again, use Python 3 with Pillow and FFmpeg with H.264 and AAC support.
-
-```sh
-python3 scripts/render-trailer.py --dist dist --out dist/sampler/media
-```
 
 ## Credits
 
